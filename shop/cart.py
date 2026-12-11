@@ -13,7 +13,7 @@ def line_total(unit_price: float, quantity: int) -> float:
         raise ValueError("quantity cannot be negative")
     total = unit_price * quantity
     # Bulk orders get a discount on this line.
-    if quantity > BULK_THRESHOLD:
+    if quantity >= BULK_THRESHOLD:
         total = total - total * BULK_DISCOUNT
     return round(total, 2)
 
