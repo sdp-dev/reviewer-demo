@@ -1,6 +1,6 @@
 import unittest
 
-from shop.cart import line_total, subtotal, total_with_tax
+from shop.cart import apply_coupon, line_total, subtotal, total_with_tax
 
 
 class TestLineTotal(unittest.TestCase):
@@ -25,6 +25,22 @@ class TestCart(unittest.TestCase):
 
     def test_total_with_tax(self):
         self.assertEqual(total_with_tax([{"price": 10.00, "qty": 1}]), 10.80)
+
+
+
+class TestCoupons(unittest.TestCase):
+    def test_coupon_takes_flat_amount_off(self):
+        self.assertEqual(apply_coupon(30.00, "SAVE5"), 25.00)
+
+    def test_coupon_never_goes_negative(self):
+        self.assertEqual(apply_coupon(10.00, "SAVE20"), 0.00)
+
+    def test_no_coupon(self):
+        self.assertEqual(apply_coupon(10.00, None), 10.00)
+
+    def test_unknown_coupon_rejected(self):
+        with self.assertRaises(ValueError):
+            apply_coupon(10.00, "FAKE")
 
 
 if __name__ == "__main__":
